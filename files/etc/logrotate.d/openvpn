@@ -1,4 +1,4 @@
-/var/log/openvpn.log {
+/etc/log/openvpn.log {
     daily
     rotate 2
     size 1M
