@@ -32,8 +32,17 @@ config server
 
 config server
         option enabled '1'
-        option name 'OverSea'
+        option name 'oversea-black'
         option ip '8.8.8.8'
         option type 'udp'
         option port '53'
+
+config server
+        option enabled '0'
+        option name 'oversea-white'
+        option ip '8.8.8.8'
+        option port '53'
+        option type 'udp'
+        option server_group 'oversea'
+        option exclude_default_group '1'
 
