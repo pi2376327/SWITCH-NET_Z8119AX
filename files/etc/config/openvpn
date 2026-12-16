@@ -26,7 +26,7 @@ config openvpn 'client'
         option tun_mtu '1470'
         option mssfix '1430'
         option route_nopull '1'
-        option tcp-nodelay '1'
+        option tcp_nodelay '1'
 
 config openvpn 'server'
         option enabled '0'
