@@ -210,7 +210,7 @@ echo "DISTRIB_DESCRIPTION='Powered by SWITCH-NET at 20261216'" >> /etc/openwrt_r
 echo '0 2 * * sun echo " " > /root/script/ovpn-script.log' >> /etc/crontabs/root 
 #echo '1 2 * * sun sh /root/script/update-iplist.sh' >> /etc/crontabs/root
 #echo '2 2 * * sun sh /root/script/update-domainlist.sh' >> /etc/crontabs/root
-echo '*/5 * * * * sh /root/script/openvpn-watchdog.sh' >> /etc/crontabs/root
+#echo '*/5 * * * * sh /root/script/openvpn-watchdog.sh' >> /etc/crontabs/root
 echo '0 4 * * * /usr/sbin/logrotate /etc/logrotate.conf' >> /etc/crontabs/root #日志整理
 echo '0 5 * * sun reboot &' >> /etc/crontabs/root   #每周日凌晨5点重启
 #echo '*/40 * * * * /etc/init.d/frpc start' >> /etc/crontabs/root ###每40分钟自动重启frp
@@ -220,14 +220,14 @@ echo '0 5 * * sun reboot &' >> /etc/crontabs/root   #每周日凌晨5点重启
 rm -rf /etc/config/openvpn_recipes #openvpn自带模版配置
 head -n 40 /etc/profile > tempfile && mv tempfile /etc/profile #删除自带多余banner
 
-uci set wireless.wifi1.disabled='1'
-uci set wireless.wifi2.disabled='1'
-uci set wireless.wifi3.disabled='1'
-uci set wireless.wifi4.disabled='1'
-uci set wireless.radio0.disabled='1'
-uci set wireless.default_radio0.disabled='1'
-uci commit wireless
-wifi reload
+#uci set wireless.wifi1.disabled='1'
+#uci set wireless.wifi2.disabled='1'
+#uci set wireless.wifi3.disabled='1'
+#uci set wireless.wifi4.disabled='1'
+#uci set wireless.radio0.disabled='1'
+#uci set wireless.default_radio0.disabled='1'
+#uci commit wireless
+#wifi reload
 
-
+reboot
 exit 0
