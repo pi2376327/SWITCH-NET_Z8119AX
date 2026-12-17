@@ -229,5 +229,4 @@ head -n 40 /etc/profile > tempfile && mv tempfile /etc/profile #删除自带多�
 #uci commit wireless
 #wifi reload
 
-reboot
 exit 0
