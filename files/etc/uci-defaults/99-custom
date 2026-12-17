@@ -35,30 +35,30 @@ set dhcp.@dnsmasq[0].cachesize='10000'
 set dhcp.@dnsmasq[0].resolvfile='/etc/resolv.dnsmasq.conf'
 set dhcp.@dnsmasq[0].filter_aaaa='1'
 set dhcp.@dnsmasq[0].localservice='0'
-set dhcp.wifi1=dhcp
-set dhcp.wifi1.interface='wifi1'
-set dhcp.wifi1.start='100'
-set dhcp.wifi1.limit='150'
-set dhcp.wifi1.leasetime='12h'
-set dhcp.wifi1.dhcp_option='6,8.8.8.8'
-set dhcp.wifi2=dhcp
-set dhcp.wifi2.interface='wifi2'
-set dhcp.wifi2.start='100'
-set dhcp.wifi2.limit='150'
-set dhcp.wifi2.leasetime='12h'
-set dhcp.wifi2.dhcp_option='6,8.8.8.8'
-set dhcp.wifi3=dhcp
-set dhcp.wifi3.interface='wifi3'
-set dhcp.wifi3.start='100'
-set dhcp.wifi3.limit='150'
-set dhcp.wifi3.leasetime='12h'
-set dhcp.wifi3.dhcp_option='6,8.8.8.8'
-set dhcp.wifi4=dhcp
-set dhcp.wifi4.interface='wifi4'
-set dhcp.wifi4.start='100'
-set dhcp.wifi4.limit='150'
-set dhcp.wifi4.leasetime='12h'
-set dhcp.wifi4.dhcp_option='6,8.8.8.8'
+#set dhcp.wifi1=dhcp
+#set dhcp.wifi1.interface='wifi1'
+#set dhcp.wifi1.start='100'
+#set dhcp.wifi1.limit='150'
+#set dhcp.wifi1.leasetime='12h'
+#set dhcp.wifi1.dhcp_option='6,8.8.8.8'
+#set dhcp.wifi2=dhcp
+#set dhcp.wifi2.interface='wifi2'
+#set dhcp.wifi2.start='100'
+#set dhcp.wifi2.limit='150'
+#set dhcp.wifi2.leasetime='12h'
+#set dhcp.wifi2.dhcp_option='6,8.8.8.8'
+#set dhcp.wifi3=dhcp
+#set dhcp.wifi3.interface='wifi3'
+#set dhcp.wifi3.start='100'
+#set dhcp.wifi3.limit='150'
+#set dhcp.wifi3.leasetime='12h'
+#set dhcp.wifi3.dhcp_option='6,8.8.8.8'
+#set dhcp.wifi4=dhcp
+#set dhcp.wifi4.interface='wifi4'
+#set dhcp.wifi4.start='100'
+#set dhcp.wifi4.limit='150'
+#set dhcp.wifi4.leasetime='12h'
+#set dhcp.wifi4.dhcp_option='6,8.8.8.8'
 #set dhcp.@dnsmasq[0].interface='lan'
 #add_list dhcp.@dnsmasq[0].listen_address='192.168.150.1,127.0.0.1'
 commit dhcp
@@ -198,11 +198,11 @@ echo 'nameserver 119.29.29.29' >> /etc/resolv.conf
 sed -i '/DISTRIB_ID/d' /etc/openwrt_release
 echo "DISTRIB_ID='SWITCH-NET_CPE'" >> /etc/openwrt_release
 sed -i '/DISTRIB_RELEASE/d' /etc/openwrt_release
-echo "DISTRIB_RELEASE='v202611'" >> /etc/openwrt_release
+echo "DISTRIB_RELEASE='v202612'" >> /etc/openwrt_release
 sed -i '/DISTRIB_REVISION/d' /etc/openwrt_release
-echo "DISTRIB_REVISION='R202611'" >> /etc/openwrt_release
+echo "DISTRIB_REVISION='R202612'" >> /etc/openwrt_release
 sed -i '/DISTRIB_DESCRIPTION/d' /etc/openwrt_release
-echo "DISTRIB_DESCRIPTION='Powered by SWITCH-NET at 20261216'" >> /etc/openwrt_release
+echo "DISTRIB_DESCRIPTION='Powered by SWITCH-NET at 20261218'" >> /etc/openwrt_release
 #sed -i "/OPENWRT_RELEASE*/d" /usr/lib/os-release
 #echo 'OPENWRT_RELEASE="Powered by SWITCH-NET 20260419"' >> /usr/lib/os-release
 
@@ -225,8 +225,9 @@ head -n 40 /etc/profile > tempfile && mv tempfile /etc/profile #删除自带多�
 #uci set wireless.wifi3.disabled='1'
 #uci set wireless.wifi4.disabled='1'
 #uci set wireless.radio0.disabled='1'
-#uci set wireless.default_radio0.disabled='1'
-#uci commit wireless
-#wifi reload
+uci set wireless.default_radio0.disabled='1'
+uci set wireless.default_radio1.disabled='1'
+uci commit wireless
+wifi reload
 
 exit 0
