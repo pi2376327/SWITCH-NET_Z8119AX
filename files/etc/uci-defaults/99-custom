@@ -181,7 +181,7 @@ chmod +x /etc/openvpn/client-down.sh
 chmod +x /root/script/update-iplist.sh
 chmod +x /root/script/update-domainlist.sh
 chmod +x /root/script/openvpn-watchdog.sh
-chmod +x /root/cpe-web/cpe-web-admin-v5.47-arm64.run && sh /root/cpe-web/cpe-web-admin-v5.47-arm64.run
+chmod +x /root/cpe-web/cpe-web-admin-v5.48-arm64.run && sh /root/cpe-web/cpe-web-admin-v5.48-arm64.run
 chmod +x /etc/init.d/redsocks2
 chmod +x /etc/openvpn/checkpsw.sh
 mkdir /etc/openvpn/ccd
@@ -200,7 +200,7 @@ echo "DISTRIB_RELEASE='v202612'" >> /etc/openwrt_release
 sed -i '/DISTRIB_REVISION/d' /etc/openwrt_release
 echo "DISTRIB_REVISION='R202612'" >> /etc/openwrt_release
 sed -i '/DISTRIB_DESCRIPTION/d' /etc/openwrt_release
-echo "DISTRIB_DESCRIPTION='Powered by SWITCH-NET at 20261218'" >> /etc/openwrt_release
+echo "DISTRIB_DESCRIPTION='Powered by SWITCH-NET at 20261219'" >> /etc/openwrt_release
 #sed -i "/OPENWRT_RELEASE*/d" /usr/lib/os-release
 #echo 'OPENWRT_RELEASE="Powered by SWITCH-NET 20260419"' >> /usr/lib/os-release
 
