@@ -228,4 +228,10 @@ uci set wireless.default_radio1.disabled='1'
 uci commit wireless
 wifi reload
 
+#优化内核网络缓存数值
+echo net.core.rmem_max = 8388608 >> /etc/sysctl.d/10-default.conf
+echo net.core.wmem_max = 8388608 >> /etc/sysctl.d/10-default.conf
+echo net.ipv4.tcp_rmem = 4096 131072 8388608 >> /etc/sysctl.d/10-default.conf
+echo net.ipv4.tcp_wmem = 4096 131072 8388608 >> /etc/sysctl.d/10-default.conf
+
 exit 0
