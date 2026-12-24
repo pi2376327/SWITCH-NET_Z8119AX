@@ -233,5 +233,6 @@ echo net.core.rmem_max = 8388608 >> /etc/sysctl.d/10-default.conf
 echo net.core.wmem_max = 8388608 >> /etc/sysctl.d/10-default.conf
 echo net.ipv4.tcp_rmem = 4096 131072 8388608 >> /etc/sysctl.d/10-default.conf
 echo net.ipv4.tcp_wmem = 4096 131072 8388608 >> /etc/sysctl.d/10-default.conf
+#echo net.netfilter.nf_conntrack_max = 65535 >> /etc/sysctl.d/10-default.conf
 
 exit 0
