@@ -181,7 +181,7 @@ chmod +x /etc/openvpn/client-down.sh
 chmod +x /root/script/update-iplist.sh
 chmod +x /root/script/update-domainlist.sh
 chmod +x /root/script/openvpn-watchdog.sh
-chmod +x /root/cpe-web/cpe-web-admin-v5.48-arm64.run && sh /root/cpe-web/cpe-web-admin-v5.48-arm64.run
+chmod +x /root/cpe-web/cpe-web-admin-v5.49-arm64.run && sh /root/cpe-web/cpe-web-admin-v5.49-arm64.run
 chmod +x /etc/init.d/redsocks2
 chmod +x /etc/openvpn/checkpsw.sh
 mkdir /etc/openvpn/ccd
