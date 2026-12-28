@@ -11,6 +11,11 @@ iptables -t nat -C PREROUTING -p udp --dport 53 -i eth1 -j REDIRECT --to-ports 5
 iptables -t nat -A PREROUTING -p udp --dport 53 -i eth1 -j REDIRECT --to-ports 53
 iptables -t nat -C PREROUTING -s 192.168.150.0/24 -p udp --dport 53 -j REDIRECT --to-ports 53 || \
 iptables -t nat -A PREROUTING -s 192.168.150.0/24 -p udp --dport 53 -j REDIRECT --to-ports 53
+#iptables -t nat -C PREROUTING -p udp --dport 53 -j REDIRECT --to-ports 53 || \
+#iptables -t nat -A PREROUTING -p udp --dport 53 -j REDIRECT --to-ports 53
+
+
+#old config
 #iptables -t nat -C OUTPUT -d 8.8.8.8 -p tcp --dport 53 -j REDIRECT --to-ports 30000 || \
 #iptables -t nat -A OUTPUT -d 8.8.8.8 -p tcp --dport 53 -j REDIRECT --to-ports 30000
 #iptables -t nat -C PREROUTING -s 192.168.151.0/24 -p udp --dport 53 -j REDIRECT --to-ports 8844 || \
