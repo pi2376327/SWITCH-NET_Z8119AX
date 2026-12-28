@@ -35,30 +35,6 @@ set dhcp.@dnsmasq[0].cachesize='10000'
 set dhcp.@dnsmasq[0].resolvfile='/etc/resolv.dnsmasq.conf'
 set dhcp.@dnsmasq[0].filter_aaaa='1'
 set dhcp.@dnsmasq[0].localservice='0'
-#set dhcp.wifi1=dhcp
-#set dhcp.wifi1.interface='wifi1'
-#set dhcp.wifi1.start='100'
-#set dhcp.wifi1.limit='150'
-#set dhcp.wifi1.leasetime='12h'
-#set dhcp.wifi1.dhcp_option='6,8.8.8.8'
-#set dhcp.wifi2=dhcp
-#set dhcp.wifi2.interface='wifi2'
-#set dhcp.wifi2.start='100'
-#set dhcp.wifi2.limit='150'
-#set dhcp.wifi2.leasetime='12h'
-#set dhcp.wifi2.dhcp_option='6,8.8.8.8'
-#set dhcp.wifi3=dhcp
-#set dhcp.wifi3.interface='wifi3'
-#set dhcp.wifi3.start='100'
-#set dhcp.wifi3.limit='150'
-#set dhcp.wifi3.leasetime='12h'
-#set dhcp.wifi3.dhcp_option='6,8.8.8.8'
-#set dhcp.wifi4=dhcp
-#set dhcp.wifi4.interface='wifi4'
-#set dhcp.wifi4.start='100'
-#set dhcp.wifi4.limit='150'
-#set dhcp.wifi4.leasetime='12h'
-#set dhcp.wifi4.dhcp_option='6,8.8.8.8'
 #set dhcp.@dnsmasq[0].interface='lan'
 #add_list dhcp.@dnsmasq[0].listen_address='192.168.150.1,127.0.0.1'
 commit dhcp
@@ -72,37 +48,6 @@ set wireless.radio0.channel='11'
 set wireless.default_radio0.ssid='SWITCH-NET'
 set wireless.default_radio0.encryption='psk2'
 set wireless.default_radio0.key='switchnet.com'
-#set wireless.wifi1=wifi-iface
-#set wireless.wifi1.device='radio1'
-#set wireless.wifi1.network='wifi1'
-#set wireless.wifi1.mode='ap'
-#set wireless.wifi1.ssid='wifi1-America'
-#set wireless.wifi1.encryption='psk2'
-#set wireless.wifi1.key='switchnet.com'
-
-#set wireless.wifi2=wifi-iface
-#set wireless.wifi2.device='radio1'
-#set wireless.wifi2.network='wifi2'
-#set wireless.wifi2.mode='ap'
-#set wireless.wifi2.ssid='wifi2-America'
-#set wireless.wifi2.encryption='psk2'
-#set wireless.wifi2.key='switchnet.com'
-
-#set wireless.wifi3=wifi-iface
-#set wireless.wifi3.device='radio1'
-#set wireless.wifi3.network='wifi3'
-#set wireless.wifi3.mode='ap'
-#set wireless.wifi3.ssid='wifi3-Gemany'
-#set wireless.wifi3.encryption='psk2'
-#set wireless.wifi3.key='switchnet.com'
-
-#set wireless.wifi4=wifi-iface
-#set wireless.wifi4.device='radio1'
-#set wireless.wifi4.network='wifi4'
-#set wireless.wifi4.mode='ap'
-#set wireless.wifi4.ssid='wifi4-British'
-#set wireless.wifi4.encryption='psk2'
-#set wireless.wifi4.key='switchnet.com'
 
 set wireless.radio1.country='US'
 set wireless.radio1.channel='149'
@@ -123,30 +68,6 @@ set network.vpn0=interface
 set network.vpn0.ifname='tun0'
 set network.vpn0.proto='none'
 del network.wan6
-#set network.wifi1=interface
-#set network.wifi1.device='phy1-ap1'
-#set network.wifi1.proto='static'
-#set network.wifi1.ipaddr='192.168.151.1'
-#set network.wifi1.netmask='255.255.255.0'
-#set network.wifi2=interface
-#set network.wifi2.device='phy1-ap2'
-#set network.wifi2.proto='static'
-#set network.wifi2.ipaddr='192.168.152.1'
-#set network.wifi2.netmask='255.255.255.0'
-#set network.wifi3=interface
-#set network.wifi3.device='phy1-ap3'
-#set network.wifi3.proto='static'
-#set network.wifi3.ipaddr='192.168.153.1'
-#set network.wifi3.netmask='255.255.255.0'
-#set network.wifi4=interface
-#set network.wifi4.device='phy1-ap4'
-#set network.wifi4.proto='static'
-#set network.wifi4.ipaddr='192.168.154.1'
-#set network.wifi4.netmask='255.255.255.0'
-#add_list firewall.@zone[0].network='wifi1'
-#add_list firewall.@zone[0].network='wifi2'
-#add_list firewall.@zone[0].network='wifi3'
-#add_list firewall.@zone[0].network='wifi4'
 commit network
 commit firewall
 EOI
@@ -167,12 +88,6 @@ set luci.diag.dns='119.29.29.29'
 set luci.diag.ping='119.29.29.29'
 set luci.diag.route='119.29.29.29'
 commit luci.diag
-EOI
-
-#更改统计端口位tun0
-uci -q batch <<EOI
-set luci_statistics.collectd_interface.Interfaces='tun0'
-commit luci_statistics
 EOI
 
 #给脚本文件添加权限&执行安装脚本
@@ -210,7 +125,7 @@ echo '0 2 * * sun echo " " > /root/script/ovpn-script.log' >> /etc/crontabs/root
 #echo '2 2 * * sun sh /root/script/update-domainlist.sh' >> /etc/crontabs/root
 #echo '*/5 * * * * sh /root/script/openvpn-watchdog.sh' >> /etc/crontabs/root
 echo '0 4 * * * /usr/sbin/logrotate /etc/logrotate.conf' >> /etc/crontabs/root #日志整理
-echo '0 5 * * sun reboot &' >> /etc/crontabs/root   #每周日凌晨5点重启
+echo '0 5 */2 * sun reboot &' >> /etc/crontabs/root   #每周日凌晨5点重启
 #echo '*/40 * * * * /etc/init.d/frpc start' >> /etc/crontabs/root ###每40分钟自动重启frp
 #echo '*/40 * * * * /etc/init.d/rtty start' >> /etc/crontabs/root
 
@@ -218,11 +133,7 @@ echo '0 5 * * sun reboot &' >> /etc/crontabs/root   #每周日凌晨5点重启
 rm -rf /etc/config/openvpn_recipes #openvpn自带模版配置
 head -n 40 /etc/profile > tempfile && mv tempfile /etc/profile #删除自带多余banner
 
-#uci set wireless.wifi1.disabled='1'
-#uci set wireless.wifi2.disabled='1'
-#uci set wireless.wifi3.disabled='1'
-#uci set wireless.wifi4.disabled='1'
-#uci set wireless.radio0.disabled='1'
+#关闭默认wifi
 uci set wireless.default_radio0.disabled='1'
 uci set wireless.default_radio1.disabled='1'
 uci commit wireless
